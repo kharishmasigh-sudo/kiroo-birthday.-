@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kiroo 💗</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#fff0f5;
+ color:#87556c;
+ font-family:Georgia,serif;
+ text-align:center;
+}
+.page{
+ min-height:100vh;
+ padding:25px 15px;
+ background-image:radial-gradient(#f5c8d9 1px,transparent 1px);
+ background-size:22px 22px;
+}
+.card{
+ max-width:430px;
+ margin:20px auto;
+ padding:25px 18px;
+ background:#fffaf8;
+ border:2px dashed #eeb4ca;
+ border-radius:25px;
+ box-shadow:0 8px 25px #d99bb533;
+}
+h1{color:#d56d99;font-size:35px}
+h2{color:#cc7899}
+p{line-height:1.8}
+button{
+ background:#e99bb8;
+ color:white;
+ border:0;
+ padding:14px 24px;
+ border-radius:30px;
+ font-size:16px;
+ margin:10px;
+}
+.hidden{display:none!important}
+.cake,.gift{
+ font-size:100px;
+ animation:bounce 2s infinite;
+}
+.gift{cursor:pointer}
+@keyframes bounce{
+ 50%{transform:translateY(-10px)}
+}
+#photo{
+ width:90%;
+ max-width:300px;
+ border:5px solid white;
+ border-radius:18px;
+ box-shadow:0 8px 25px #c77e9b66;
+ animation:pop 1s ease;
+}
+@keyframes pop{
+ from{transform:scale(0);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+.letter{
+ text-align:left;
+ white-space:pre-line;
+ background:#fff0f5;
+ border-radius:18px;
+ padding:20px;
+ line-height:2;
+ font-size:16px;
+}
+.heart{
+ position:fixed;
+ bottom:-30px;
+ animation:float 6s linear forwards;
+ pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<!-- WELCOME -->
+<div id="welcome" class="card">
+ <div style="font-size:45px">🎀🌷🎀</div>
+ <h1>Kiroo</h1>
+ <h2>Happy Birthday! 💗</h2>
+ <p>Someone made a special surprise just for you!</p>
+ <button onclick="begin()">Open Your Surprise 💌</button>
+</div>
+
+<!-- CAKE -->
+<div id="cakeScreen" class="hidden">
+ <h1>Happy Birthday Kiroo! 💕</h1>
+ <div class="card">
+  <div class="cake">🎂</div>
+  <h2 id="candles">🕯️ 🕯️ 🕯️</h2>
+  <p>Make a wish! ✨</p>
+  <button onclick="blow()">Blow The Candles 🌬️</button>
+  <p id="wish"></p>
+ </div>
+</div>
+
+<!-- GIFT -->
+<div id="giftScreen" class="hidden">
+ <div class="card">
+  <h1>A Little Surprise 🎁</h1>
+  <p>Kiroo, this gift is only for you!</p>
+  <div class="gift" onclick="openGift()">🎁</div>
+  <h2>Press The Gift 💗</h2>
+ </div>
+</div>
+
+<!-- PHOTO -->
+<div id="photoScreen" class="hidden">
+ <div class="card">
+  <h1>Surprise Kiroo! 💝</h1>
+  <p>A special picture for you 🌸</p>
+  <img id="photo" src="kiroo.jpg" alt="Birthday surprise">
+  <p>Made with lots of love 💗</p>
+ </div>
+
+ <!-- LETTER -->
+ <div id="letterScreen" class="card hidden">
+  <h1>For You Kiroo 💌</h1>
+
+  <div class="letter">Happy birthday Kiroo
+I really love you
+And a lot misss you
+Kaashh me ap ke sht wahn hoti liken kia kar skty hain
+Long distance Jo h
+Me tumse buth piyr karti
+Aj apka birthday h happy happy birthday
+Yawraaa me chahti yah birthday
+Apki har wo wish puri karen jo ap chahy
+Or haan wo vi jo pichali birthday pe nah ho skhii
+Me apse buth piyr Krti hun
+Me chahti hun
+Me hameshah apke har ek birhyday pe ap ke sht hun
+Inshallah 💗</div>
+
+  <h2>Happy Birthday Again! 🎀</h2>
+  <div style="font-size:35px">🌷💗🧸🎂</div>
+ </div>
+</div>
+
+<h2>Made with love, just for Kiroo 💗</h2>
+</div>
+
+<script>
+let audio;
+let playing=false;
+let timer;
+let i=0;
+
+let melody=[
+[523,300],[523,300],[587,600],[523,600],
+[698,600],[659,1000],
+[523,300],[523,300],[587,600],[523,600],
+[784,600],[698,1000],
+[523,300],[523,300],[1046,600],[880,600],
+[698,600],[659,600],[587,1000]
+];
+
+function begin(){
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("cakeScreen").classList.remove("hidden");
+ startMusic();
+ hearts();
+}
+
+function startMusic(){
+ audio=new(window.AudioContext||window.webkitAudioContext)();
+ playing=true;
+ playNote();
+}
+
+function playNote(){
+ if(!playing)return;
+ let [f,d]=melody[i];
+ let osc=audio.createOscillator();
+ let gain=audio.createGain();
+ osc.type="sine";
+ osc.frequency.value=f;
+ gain.gain.setValueAtTime(.001,audio.currentTime);
+ gain.gain.linearRampToValueAtTime(.07,audio.currentTime+.04);
+ gain.gain.linearRampToValueAtTime(.001,audio.currentTime+d/1000);
+ osc.connect(gain);
+ gain.connect(audio.destination);
+ osc.start();
+ osc.stop(audio.currentTime+d/1000);
+ i=(i+1)%melody.length;
+ timer=setTimeout(playNote,d+60);
+}
+
+function blow(){
+ document.getElementById("candles").innerText="💨💨💨";
+ document.getElementById("wish").innerText="May all your wishes come true! 💗";
+ setTimeout(()=>{
+  document.getElementById("cakeScreen").classList.add("hidden");
+  document.getElementById("giftScreen").classList.remove("hidden");
+ },1800);
+}
+
+function openGift(){
+ document.getElementById("giftScreen").classList.add("hidden");
+ document.getElementById("photoScreen").classList.remove("hidden");
+ hearts();
+ setTimeout(()=>{
+  document.getElementById("letterScreen").classList.remove("hidden");
+  document.getElementById("letterScreen").scrollIntoView({behavior:"smooth"});
+ },2000);
+}
+
+function hearts(){
+ setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerText=["💗","💕","🌸","🎀","✨"][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize="23px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+ },700);
+}
+</script>
+</body>
+</html>
